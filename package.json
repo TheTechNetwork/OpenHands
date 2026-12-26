@@ -219,7 +219,15 @@
     },
     "eslint-plugin-react": {
       "eslint": "$eslint"
-    }
+    },
+    "color": "npm:@unabandoned/color@^5.2.0",
+    "color-convert": "npm:@unabandoned/color-convert@^3.3.0",
+    "color-string": "npm:@unabandoned/color-string@^2.3.0",
+    "des.js": "npm:@unabandoned/des.js@^1.2.3",
+    "path-browserify": "npm:@unabandoned/path-browserify@^1.0.5",
+    "prism-react-renderer": "npm:@unabandoned/prism-react-renderer@^3.0.0",
+    "readable-stream": "npm:@unabandoned/readable-stream@^4.9.0",
+    "string_decoder": "npm:@unabandoned/string_decoder@^1.4.4"
   },
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
