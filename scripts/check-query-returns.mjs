@@ -8,18 +8,24 @@ import {
   isPropertyAssignment,
   isShorthandPropertyAssignment,
   isStringLiteral,
-} from "typescript/unstable/ast";
-import { API, SignatureKind, TypeFlags } from "typescript/unstable/sync";
+} from "typescript/ast";
+import {
+  API,
+  isTypeReference,
+  isUnionType,
+  SignatureKind,
+  TypeFlags,
+} from "typescript/sync";
 
 function includesMissingData(checker, type) {
   if (!type) return false;
   if (type.flags & (TypeFlags.Void | TypeFlags.Undefined)) return true;
-  if (type.isUnionType()) {
+  if (isUnionType(type)) {
     return type
       .getTypes()
       .some((member) => includesMissingData(checker, member));
   }
-  if (type.isTypeReference()) {
+  if (isTypeReference(type)) {
     const name = type.getTarget().getSymbol()?.name;
     if (name === "Promise" || name === "PromiseLike") {
       return includesMissingData(checker, checker.getTypeArguments(type)[0]);
@@ -33,13 +39,13 @@ export function findMissingQueryReturns(config, sourceDirectory) {
   const api = new API();
   try {
     const project = api
-      .updateSnapshot({ openProjects: [config] })
-      .getProject(config);
+      .createSnapshot({ openProjects: [config] })
+      .getConfiguredProject(config);
     if (!project)
       throw new Error(`Could not open TypeScript project: ${config}`);
     const { checker, program } = project;
     const failures = [];
-    for (const file of project.rootFiles) {
+    for (const file of project.parsedCommandLine.fileNames) {
       if (
         !path.normalize(file).startsWith(`${sourceDirectory}${path.sep}`) ||
         !/\.[cm]?tsx?$/.test(file)
