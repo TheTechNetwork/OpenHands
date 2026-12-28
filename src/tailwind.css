@@ -835,6 +835,20 @@ code .token {
   width: 100% !important;
 }
 
+/* Rounded nodes and lighter edge labels, matching the card corners elsewhere.
+   Shapes that Mermaid rounds itself carry their own rx. */
+.mermaid-diagram .node rect:not([rx]) {
+  rx: 8px;
+}
+
+.mermaid-diagram .edgeLabel rect {
+  stroke: none;
+}
+
+.mermaid-diagram .edgeLabel text {
+  font-size: 12px;
+}
+
 .context-menu-box-shadow {
   box-shadow:
     0 10px 15px -3px rgba(0, 0, 0, 0.1),

@@ -94,13 +94,6 @@ function canvasThemeVariables(
   };
 }
 
-// Rounded nodes and lighter edge labels, matching the card corners elsewhere.
-const THEME_CSS = `
-  .node rect, .node polygon, .node circle, .node path { stroke-width: 1px; }
-  .node rect { rx: 8px; ry: 8px; }
-  .edgeLabel, .edgeLabel p { font-size: 12px; }
-`;
-
 /**
  * Renders a ```mermaid fenced code block as a diagram.
  *
@@ -144,7 +137,6 @@ export function MermaidDiagram({
         themeVariables: host
           ? canvasThemeVariables(host, isDark)
           : { darkMode: isDark },
-        themeCSS: THEME_CSS,
         // Tighter than Mermaid's defaults so a small diagram fits a panel or
         // dialog at full text size; the wider wrap keeps short labels on one
         // line instead of growing each node to two.
@@ -156,8 +148,7 @@ export function MermaidDiagram({
           wrappingWidth: 260,
         },
       });
-      // `parse` first: `render` on invalid source leaves an error graphic
-      // in the document body.
+      // `parse` first: `render` throws on invalid source.
       const isValid = await mermaid.parse(source, { suppressErrors: true });
       if (!isValid) {
         if (!cancelled) setState({ status: "invalid" });
@@ -201,7 +192,7 @@ export function MermaidDiagram({
       // Cap the height so a tall diagram scales down (the SVG keeps its
       // aspect ratio) instead of filling the page.
       className={cn(
-        "flex justify-center overflow-x-auto rounded-lg border border-border bg-surface p-4 [&_svg]:max-h-96",
+        "mermaid-diagram flex justify-center overflow-x-auto rounded-lg border border-border bg-surface p-4 [&_svg]:max-h-96",
         className,
       )}
       // The SVG comes from Mermaid in strict mode, which sanitizes it.
